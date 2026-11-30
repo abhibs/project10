@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 
-export const META_LEAD_SPREADSHEET = "https://docs.google.com/spreadsheets/d/1COG68Cdsu75dK4wKyJX6fOdU5Y5LnSsD9yGhNjVIHYM";
+export const META_LEAD_SPREADSHEET = "https://docs.google.com/spreadsheets/d/1rc5hLJ7Qa7FpYhFTjRxfz66WrUEvA5SZa2mOXI3xP7Q";
 
 const SHEET_CONFIGS = [
   {
@@ -93,11 +93,19 @@ export async function parseMetaLeadWorkbook(buffer) {
   let skipped = 0;
   let matchedSheets = 0;
 
-  for (const config of SHEET_CONFIGS) {
-    const sheet = workbook.worksheets.find((sheet) => [config.name.toLowerCase(), config.name.toLowerCase().replace(" leads", " creative leads")].includes(sheet.name.trim().toLowerCase()));
-    if (!sheet) continue;
-    matchedSheets++;
+  for (const sheet of workbook.worksheets) {
     const headers = sheet.getRow(1).values.slice(1).map((value) => text(value).trim());
+    const namedConfig = SHEET_CONFIGS.find((config) => [config.name.toLowerCase(), config.name.toLowerCase().replace(" leads", " creative leads")].includes(sheet.name.trim().toLowerCase()));
+    const kannadaService = "ಸೇವೆಯನ್ನು_ಆಯ್ಕೆ_ಮಾಡಿ";
+    const kannadaWeight = "ಅಂದಾಜು_ತೂಕ_(ಗ್ರಾಂಗಳಲ್ಲಿ)";
+    const inferredConfig = headers.includes(kannadaService) && headers.includes(kannadaWeight)
+      ? { ...SHEET_CONFIGS[1], service: kannadaService, weight: kannadaWeight }
+      : headers.includes("select_type") || headers.includes("select_service_type?")
+        ? SHEET_CONFIGS[0]
+        : null;
+    if (!namedConfig && !(headers.includes("id") && headers.includes("created_time") && headers.includes("phone_number") && inferredConfig)) continue;
+    const config = { ...(inferredConfig || namedConfig), name: sheet.name };
+    matchedSheets++;
     const required = ["id", "created_time", "phone_number", config.weight];
     const missing = required.filter((header) => !headers.includes(header));
     if (!headers.includes("first_name") && !headers.includes("full_name")) missing.push("first_name or full_name");

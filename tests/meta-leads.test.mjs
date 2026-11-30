@@ -66,3 +66,17 @@ test("reports an error when no supported lead tab exists", async () => {
   workbook.addWorksheet("Unrelated");
   await assert.rejects(parseMetaLeadWorkbook(await workbook.xlsx.writeBuffer()), /No supported lead tabs/);
 });
+
+test("imports the new Kannada export from Sheet1 by its columns", async () => {
+  const workbook = new ExcelJS.Workbook();
+  const sheet = workbook.addWorksheet("Sheet1");
+  sheet.addRow(["id", "created_time", "full_name", "phone_number", "ಸೇವೆಯನ್ನು_ಆಯ್ಕೆ_ಮಾಡಿ", "ಅಂದಾಜು_ತೂಕ_(ಗ್ರಾಂಗಳಲ್ಲಿ)", "post_code"]);
+  sheet.addRow([common.id, common.created_time, "Asha", common.phone_number, "ಚಿನ್ನ ಮಾರಾಟ", "25 grams", "560001"]);
+  const result = await parseMetaLeadWorkbook(await workbook.xlsx.writeBuffer());
+  assert.equal(result.leads.length, 1);
+  assert.equal(result.skipped, 0);
+  assert.equal(result.leads[0].language, "kannada");
+  assert.equal(result.leads[0].services, "ಚಿನ್ನ ಮಾರಾಟ");
+  assert.equal(result.leads[0].weight, 25);
+  assert.equal(result.leads[0].trackingData.source_sheet, "Sheet1");
+});
