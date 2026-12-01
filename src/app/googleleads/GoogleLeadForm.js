@@ -35,7 +35,6 @@ export default function GoogleLeadForm() {
         name: fields.name,
         mobile: fields.mobile,
         area: fields.area,
-        weight: fields.weight,
         services: fields.services,
         businessType: GOOGLE_LEAD_TYPE,
       });
@@ -72,11 +71,6 @@ export default function GoogleLeadForm() {
       <label className={styles.field} htmlFor="google-lead-area">
         <span>Area</span>
         <input id="google-lead-area" name="area" autoComplete="address-level3" placeholder="e.g. Jayanagar" maxLength={160} required />
-      </label>
-
-      <label className={styles.field} htmlFor="google-lead-weight">
-        <span>Approx. gold weight</span>
-        <div className={styles.weightField}><input id="google-lead-weight" name="weight" type="number" inputMode="decimal" placeholder="Optional" min="0.01" max="100000" step="0.01" /><b>g</b></div>
       </label>
 
       <label className={styles.field} htmlFor="google-lead-service">

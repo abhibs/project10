@@ -42,12 +42,11 @@
 .field input, .field select { width: 100%; min-width: 0; height: 46px; padding: 0 13px; border: 1px solid #d7ddd5; border-radius: 9px; outline: 0; color: #173f38; background: #fff; font: 500 .84rem/1 var(--font-google-lead-body), Arial, sans-serif; }
 .field input::placeholder { color: #8b9690; }
 .field input:focus, .field select:focus { border-color: var(--teal-700); box-shadow: 0 0 0 3px rgba(8, 116, 108, .13); }
-.phoneField, .weightField { display: flex; align-items: center; height: 46px; overflow: hidden; border: 1px solid #d7ddd5; border-radius: 9px; background: #fff; }
-.phoneField:focus-within, .weightField:focus-within { border-color: var(--teal-700); box-shadow: 0 0 0 3px rgba(8, 116, 108, .13); }
+.phoneField { display: flex; align-items: center; height: 46px; overflow: hidden; border: 1px solid #d7ddd5; border-radius: 9px; background: #fff; }
+.phoneField:focus-within { border-color: var(--teal-700); box-shadow: 0 0 0 3px rgba(8, 116, 108, .13); }
 .phoneField b { display: grid; place-items: center; align-self: stretch; padding: 0 11px; border-right: 1px solid #e1e5df; color: #53635d; background: #f5f4ef; font-size: .78rem; }
-.phoneField input, .weightField input { height: 44px; border: 0; box-shadow: none; }
-.phoneField input:focus, .weightField input:focus { border: 0; box-shadow: none; }
-.weightField b { padding-right: 12px; color: #66736e; font-size: .74rem; }
+.phoneField input { height: 44px; border: 0; box-shadow: none; }
+.phoneField input:focus { border: 0; box-shadow: none; }
 .branchLink { display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 36px; margin: 13px auto 0; padding: 7px 13px; border: 1px solid #ddc792; border-radius: 999px; color: var(--teal-950); background: #fffaf0; font-size: .68rem; font-weight: 850; text-decoration: none; transition: border-color .18s ease, color .18s ease, transform .18s ease; }
 .branchLink svg { width: 15px; height: 15px; fill: none; stroke: #b17b14; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .branchLink span:last-child { color: #b17b14; font-size: .9rem; }
