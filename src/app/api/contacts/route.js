@@ -12,7 +12,6 @@ const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const TIME_PATTERN = /^(?:[01]\d|2[0-3]):[0-5]\d(?:-(?:[01]\d|2[0-3]):[0-5]\d)?$/;
 const MOBILE_PATTERN = /^\d{10}$/;
 const NAME_PATTERN = /^[\p{L}\s]+$/u;
-const GOOGLE_LEAD_CITIES = new Set(["Bengaluru", "Chennai"]);
 
 function clean(value, maximum = 255) {
   return typeof value === "string" ? value.trim().slice(0, maximum) : "";
@@ -72,8 +71,8 @@ export async function POST(request) {
     if (scheduled && (!city || !isRealDate(preferredDate) || !TIME_PATTERN.test(preferredTime))) {
       return Response.json({ message: "Please complete the appointment details." }, { status: 400 });
     }
-    if (googleLead && (!GOOGLE_LEAD_CITIES.has(city) || !area)) {
-      return Response.json({ message: "Please select a valid city and enter your area." }, { status: 400 });
+    if (googleLead && !area) {
+      return Response.json({ message: "Please enter your area." }, { status: 400 });
     }
     if (((banner || servicePage || branchForm || blogPage) && rawWeight === null) || (rawWeight !== null && (!Number.isFinite(rawWeight) || rawWeight <= 0 || rawWeight > 100000))) {
       return Response.json({ message: "Please enter a valid gold weight." }, { status: 400 });

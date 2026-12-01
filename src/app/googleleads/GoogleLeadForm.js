@@ -34,7 +34,6 @@ export default function GoogleLeadForm() {
         ...getContactAttribution(),
         name: fields.name,
         mobile: fields.mobile,
-        city: fields.city,
         area: fields.area,
         weight: fields.weight,
         services: fields.services,
@@ -70,20 +69,10 @@ export default function GoogleLeadForm() {
         <div className={styles.phoneField}><b aria-hidden="true">+91</b><input id="google-lead-mobile" name="mobile" type="tel" inputMode="numeric" autoComplete="tel-national" placeholder="10-digit mobile number" pattern="[0-9]{10}" minLength={10} maxLength={10} onInput={keepTenDigits} required /></div>
       </label>
 
-      <div className={styles.fieldRow}>
-        <label className={styles.field} htmlFor="google-lead-city">
-          <span>City</span>
-          <select id="google-lead-city" name="city" autoComplete="address-level2" defaultValue="" required>
-            <option value="" disabled>Select your city</option>
-            <option value="Bengaluru">Bengaluru</option>
-            <option value="Chennai">Chennai</option>
-          </select>
-        </label>
-        <label className={styles.field} htmlFor="google-lead-area">
-          <span>Area</span>
-          <input id="google-lead-area" name="area" autoComplete="address-level3" placeholder="e.g. Jayanagar" maxLength={160} required />
-        </label>
-      </div>
+      <label className={styles.field} htmlFor="google-lead-area">
+        <span>Area</span>
+        <input id="google-lead-area" name="area" autoComplete="address-level3" placeholder="e.g. Jayanagar" maxLength={160} required />
+      </label>
 
       <label className={styles.field} htmlFor="google-lead-weight">
         <span>Approx. gold weight</span>
