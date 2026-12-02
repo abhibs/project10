@@ -77,11 +77,9 @@ export default function GoogleLeadForm() {
         <span>How can we help?</span>
         <select id="google-lead-service" name="services" defaultValue="" required>
           <option value="" disabled>Select a service</option>
-          <option>Sell Gold for Instant Cash</option>
-          <option>Doorstep Service</option>
+          <option>Sell Gold</option>
           <option>Release Pledged Gold</option>
-          <option>Gold Valuation</option>
-          <option>Need Guidance</option>
+          <option>Door Step Service</option>
         </select>
       </label>
 
