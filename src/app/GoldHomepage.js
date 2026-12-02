@@ -60,7 +60,6 @@ export default function GoldHomepage({ initialBranches = [] }) {
   const [submitting, setSubmitting] = useState({booking: false, contact: false, banner: false});
   const [toast, setToast] = useState(null);
   const closeToast = useCallback(() => setToast(null), []);
-  const [minimumDate, setMinimumDate] = useState("");
   const [loading, setLoading] = useState(false);
   const [live, setLive] = useState(false);
   const [rateStatus, setRateStatus] = useState("Loading published gold rates…");
@@ -96,8 +95,6 @@ export default function GoldHomepage({ initialBranches = [] }) {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const date = new Date();
-      setMinimumDate(`${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`);
       fetchRates();
     }, 0);
     const interval = setInterval(fetchRates, 60000);
@@ -171,12 +168,9 @@ export default function GoldHomepage({ initialBranches = [] }) {
       ...getContactAttribution(),
       name: fields.name,
       mobile: fields.mobile,
-      city: appointment ? fields.city : "",
       area: fields.area || "",
       weight: appointment || kind === "banner" ? fields.weight : "",
-      preferredDate: appointment ? fields.preferredDate : "",
-      preferredTime: appointment ? fields.preferredTime : "",
-      services: fields.services,
+      services: appointment ? serviceMode : fields.services,
       businessType: appointment ? serviceMode : kind === "banner" ? "Banner Form" : "Quick Contact",
     };
 
@@ -317,7 +311,7 @@ export default function GoldHomepage({ initialBranches = [] }) {
             <div>
               <span className="booking-form-kicker">YOUR APPOINTMENT</span>
               <h3>Let&apos;s plan your visit.</h3>
-              <p>Choose a service and a time that works for you.</p>
+              <p>Share your details and we will contact you to arrange your visit.</p>
             </div>
             <span className="booking-form-badge">Free valuation</span>
           </div>
@@ -328,14 +322,9 @@ export default function GoldHomepage({ initialBranches = [] }) {
           <div className="field-grid two">
             <label className="field"><span>Full name</span><input name="name" autoComplete="name" required minLength="2" maxLength="255" onInput={keepNameCharacters} placeholder="Enter your name" /></label>
             <label className="field"><span>Mobile number</span><input name="mobile" type="tel" inputMode="numeric" autoComplete="tel" required pattern="[0-9]{10}" minLength="10" maxLength="10" onInput={keepTenDigits} placeholder="10-digit mobile number" /></label>
-            <label className="field"><span>City</span><input name="city" autoComplete="address-level2" maxLength={255} required placeholder="e.g. Bengaluru" /></label>
             <label className="field"><span>Area</span><input name="area" autoComplete="address-level3" maxLength={160} required placeholder="e.g. Jayanagar" /></label>
             <label className="field"><span>Approx. gold weight</span><div className="input-unit"><input name="weight" type="number" min="0.1" step="0.1" placeholder="Optional" /><b>grams</b></div></label>
-            <label className="field"><span>Preferred date</span><input name="preferredDate" id="booking-date" min={minimumDate} type="date" required /></label>
-            <label className="field"><span>Preferred time</span><select name="preferredTime" required><option value="">Choose a time</option><option value="09:00-12:00">09:00 – 12:00</option><option value="12:00-15:00">12:00 – 15:00</option><option value="15:00-18:00">15:00 – 18:00</option></select></label>
-            <label className="field"><span>Service required</span><select name="services" required><option>Sell Gold</option><option>Release Pledged Gold</option><option>Door Step Service</option></select></label>
           </div>
-          <label className="consent"><input type="checkbox" required /><span>I agree to be contacted by Aryan Gold regarding this request.</span></label>
           <button className="btn btn-gold btn-block" type="submit" disabled={submitting.booking}><SubmitLabel loading={submitting.booking}>Request Appointment</SubmitLabel></button>
           <p className="form-message" id="booking-message" role="status">{messages.booking}</p>
         </form>
