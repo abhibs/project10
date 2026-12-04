@@ -2,9 +2,9 @@
   --teal-950: #023c38;
   --teal-900: #064b46;
   --teal-700: #08746c;
-  --gold-500: #efbb3d;
+  --gold-500: #f5c21b;
   --gold-300: #ffda73;
-  --cream: #fffaf0;
+  --cream: #fdf4e6;
   --ink: #153f3a;
   min-height: 100vh;
   overflow: hidden;
@@ -217,3 +217,152 @@
   .steps li { display: flex; align-items: flex-start; gap: 18px; min-height: 0; }
   .steps h3 { margin-top: 2px; }
 }
+
+/* Campaign colors, scoped to /googleleads. */
+.page { --teal-950: #006a64; --teal-900: #006a64; --teal-700: #006a64; --ink: #006a64; }
+.header { background: #fdf4e6; border-bottom: 2px solid #f5c21b; }
+.header .brand, .headerPromise { color: #006a64; }
+.headerActions > a { color: #006a64; background: #f5c21b; border-color: #f5c21b; }
+.headerActions > a:hover { color: #fdf4e6; background: #006a64; }
+.banner[data-theme="light"] :global(#hero.hero.section-shell) {
+  background:
+    radial-gradient(ellipse at 62% 48%, #f5c21b14, transparent 58%),
+    linear-gradient(125deg, #fdf4e6 12%, #fff9ed 48%, #faedcf 100%) !important;
+}
+.banner[data-theme] :global(#hero.hero.section-shell)::before,
+.banner[data-theme] :global(#hero.hero.section-shell)::after,
+.banner :global(#hero .hero-gold-flow) { display: none; }
+.heroCopy { color: #006a64; }
+.banner :global(#hero) .heroCopy h1 { color: #006a64; }
+.banner :global(#hero) .heroCopy h1 em { color: #a11e1c; text-decoration: underline; text-decoration-color: #f5c21b; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.banner :global(#hero) .heroLead { color: #006a64; }
+.eyebrow { color: #a11e1c; background: #fdf4e6; border-color: #f5c21b; border-left: 4px solid #a11e1c; border-radius: 6px 20px 20px 6px; }
+.benefits > div { background: #fdf4e6; border: 1px solid #006a64; border-bottom: 3px solid #f5c21b; backdrop-filter: none; }
+.benefits > div:nth-child(2) { border-bottom-color: #a11e1c; }
+.benefits > div:nth-child(3) { border-bottom-color: #006a64; }
+.benefits > div > span { color: #006a64; background: #f5c21b; border-color: #f5c21b; }
+.benefits strong, .benefits small { color: #006a64; }
+.banner :global(#hero .hero-mandala) { color: #006a64; }
+.banner :global(#hero #lead-form) { background: #fdf4e6; border: 1px solid #006a64; border-top: 4px solid #f5c21b; border-bottom: 3px solid #a11e1c; box-shadow: 8px 8px 0 #006a6410; }
+.banner :global(#hero #lead-form) .field { color: #006a64; }
+.banner :global(#hero .banner-form-kicker) { color: #a11e1c; }
+.banner :global(#hero .banner-form h2), .banner :global(#hero .banner-form-intro), .banner :global(#hero .banner-form-note), .banner :global(#hero .banner-consent) { color: #006a64; }
+.field input, .field select, .phoneField { border-color: #006a6466; color: #006a64; background: #fdf4e6; }
+.phoneField b { color: #006a64; background: #fdf4e6; border-color: #006a6466; }
+.field input:focus, .field select:focus, .phoneField:focus-within { border-color: #006a64; box-shadow: 0 0 0 3px #f5c21b40; }
+.banner :global(#hero .banner-submit) { color: #006a64; background: #f5c21b; border-color: #f5c21b; border-bottom: 3px solid #a11e1c; }
+.banner :global(#hero .banner-submit:hover) { color: #fdf4e6; background: #006a64; border-color: #006a64; }
+.branchLink { color: #006a64; background: #fdf4e6; border-color: #f5c21b; }
+.branchLink svg, .branchLink span:last-child { color: #a11e1c; stroke: #a11e1c; }
+.branchLink:hover { color: #a11e1c; border-color: #a11e1c; }
+.steps { background: #fdf4e6; border-top: 2px solid #f5c21b; }
+.stepsHeading > span, .steps li > span { color: #a11e1c; }
+.steps li { background: #fdf4e6; border-color: #006a64; border-top: 4px solid #f5c21b; }
+.steps li:nth-child(2) { border-top-color: #a11e1c; }
+.steps li:nth-child(3) { border-top-color: #006a64; }
+.steps li p { color: #006a64; }
+.footer { color: #fdf4e6; background: #006a64; border-top: 3px solid #f5c21b; }
+.error { color: #a11e1c; }
+
+/* Retain the decorative mandala without the campaign photo. */
+.banner :global(#hero .hero-siddhi) { min-height: 460px; align-self: center; }
+.banner :global(#hero .hero-mandala) { top: 50%; }
+@media (max-width: 600px) {
+  .banner :global(#hero .hero-siddhi) { min-height: 320px; }
+}
+
+/* The campaign keeps only the SVG mandala in the portrait area. */
+.banner :global(#hero .hero-siddhi img),
+.banner :global(#hero .hero-siddhi picture) { display: none !important; }
+
+/* Place each panel on its own side of the center with a 48px gap. */
+@media (min-width: 1201px) {
+  .heroCopy {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: start;
+    width: min(476px, calc(50% - 340px));
+    left: auto;
+    transform: translateX(clamp(24px, 4vw, 76px));
+  }
+  .banner :global(#hero #lead-form) {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: center;
+    width: min(400px, calc(50% - 24px));
+    right: auto;
+    transform: translateX(calc(50% + 24px));
+  }
+}
+
+/* One complete circle sits behind the form, aligned to its full height. */
+.banner :global(#hero .hero-grid) { position: relative; isolation: isolate; }
+.banner :global(#hero .hero-siddhi) {
+  position: relative;
+  grid-area: form;
+  justify-self: center;
+  align-self: stretch;
+  width: min(100%, 476px);
+  height: 100%;
+  min-height: 0;
+  container-type: size;
+  overflow: visible;
+  z-index: 0;
+  pointer-events: none;
+}
+.banner :global(#hero .hero-mandala) {
+  position: absolute;
+  width: 115cqh;
+  height: 115cqh;
+  max-width: none;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  mask-image: none;
+  clip-path: none;
+  color: #e8c96a;
+  opacity: .4;
+  filter: drop-shadow(0 0 2px #f5c21b40) drop-shadow(0 0 7px #f5c21b20);
+}
+.banner :global(#hero .hero-mandala g[stroke-width]) { stroke-width: 1.5; }
+.banner :global(#hero .hero-mandala-details) { stroke-width: 1; }
+.banner :global(#hero .hero-mandala-right) {
+  left: 100%;
+  clip-path: inset(0 0 0 50%);
+}
+@media (min-width: 1201px) {
+  .banner :global(#hero .hero-siddhi) {
+    grid-area: 2 / 1 / 3 / -1;
+    width: min(400px, calc(50% - 24px));
+    transform: translateX(calc(50% + 24px));
+  }
+}
+
+/* Sparse gold glints in the open space around the campaign copy. */
+.banner { position: relative; }
+.glitter { position: absolute; inset: 0 58% 0 0; z-index: 1; pointer-events: none; color: #f5c21b; }
+.glitter svg { position: absolute; width: 13px; height: 13px; opacity: .65; filter: drop-shadow(0 0 5px #f5c21b55); }
+.glitter svg:nth-child(1) { left: 11%; top: 8%; width: 22px; height: 22px; }
+.glitter svg:nth-child(2) { left: 58%; top: 11%; width: 10px; height: 10px; }
+.glitter svg:nth-child(3) { left: 85%; top: 23%; width: 20px; height: 20px; }
+.glitter svg:nth-child(4) { left: 78%; top: 43%; }
+.glitter svg:nth-child(5) { left: 91%; top: 65%; width: 24px; height: 24px; }
+.glitter svg:nth-child(6) { left: 65%; top: 85%; width: 17px; height: 17px; }
+.glitter svg:nth-child(7) { left: 22%; top: 91%; width: 9px; height: 9px; }
+.glitter svg:nth-child(8) { left: 3%; top: 55%; width: 10px; height: 10px; }
+.glitter svg:nth-child(9) { left: 83%; top: 9%; width: 7px; height: 7px; }
+@media (max-width: 1200px) { .glitter { display: none; } }
+
+/* One continuous warm gradient across the entire campaign page. */
+.page {
+  background: linear-gradient(125deg, #fdf4e6 0%, #fff8e9 35%, #f9e7bc 72%, #f3d88f 100%);
+}
+.header, .steps { background: transparent; }
+.banner[data-theme="light"] :global(#hero.hero.section-shell) { background: transparent !important; }
+.banner :global(#hero #lead-form) {
+  background: linear-gradient(145deg, #fffaf0f5, #fdf0d7f5);
+}
+.benefits > div, .steps li { background: linear-gradient(145deg, #fffaf0e6, #fbeccce6); }
+
+/* Let the cream and gold page gradient show through every section. */
+.page .banner[data-theme="light"] { background: transparent; }
+.footer { color: #006a64; background: transparent; }

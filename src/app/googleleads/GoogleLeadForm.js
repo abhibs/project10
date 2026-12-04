@@ -55,7 +55,7 @@ export default function GoogleLeadForm() {
       <div className={styles.formHeading}>
         <span className="banner-form-kicker">FREE GOLD VALUATION</span>
         <h2 id="google-lead-form-title">Request a free valuation</h2>
-        <p className="banner-form-intro">Leave your details and our gold expert will call you shortly.</p>
+        <p className="banner-form-intro">Fill in the details and our team will call you.</p>
       </div>
 
       <label className={styles.field} htmlFor="google-lead-name">

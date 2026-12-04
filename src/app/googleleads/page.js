@@ -1,4 +1,3 @@
-import Image from "next/image";
 import GoldHeroBanner from "../GoldHeroBanner";
 import "../home.css";
 import "../banner-form.css";
@@ -41,6 +40,9 @@ export default function GoogleLeadsPage() {
 
       <main>
         <div className={`aryan-home ${styles.banner}`} data-theme="light">
+          <div className={styles.glitter} aria-hidden="true">
+            {Array.from({ length: 9 }, (_, index) => <svg key={index} viewBox="0 0 32 32" fill="currentColor"><path d="M16 0 20 12 32 16 20 20 16 32 12 20 0 16 12 12Z" /></svg>)}
+          </div>
           <GoldHeroBanner
             copy={
               <div className={styles.heroCopy}>
@@ -57,11 +59,8 @@ export default function GoogleLeadsPage() {
                 </div>
               </div>
             }
-            portrait={
-              <div className={styles.portrait}>
-                <Image src="/Selected/306A7111-transparent.png" alt="Aryan Gold Buyers representative holding cash and gold jewellery" width={1024} height={1536} sizes="(max-width: 720px) 120vw, (max-width: 1200px) 893px, min(48vw, 893px)" preload />
-              </div>
-            }
+            portrait={false}
+            mandalaAspectRatio="xMidYMid meet"
           >
             <GoogleLeadForm />
           </GoldHeroBanner>

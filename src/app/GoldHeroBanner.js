@@ -14,7 +14,7 @@ export function HeroBenefitIcon({type}) {
 
 export default function GoldHeroBanner({
   children, valuationHref, branchesHref, animateCopy = false,
-  copy, portrait,
+  copy, portrait, mandalaAspectRatio = "xMidYMid meet", mirrorMandala = false, detailedMandala = false,
 }) {
   return (
     <section className="hero section-shell" id="hero" aria-labelledby="hero-title">
@@ -46,7 +46,7 @@ export default function GoldHeroBanner({
         </div>}
 
         <div className="hero-siddhi">
-          <svg className="hero-mandala" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+          <svg className="hero-mandala" viewBox="0 0 600 600" preserveAspectRatio={mandalaAspectRatio} fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
             <defs>
               <g id="hero-mandala-petal">
                 <path d="M300 272C258 236 260 182 300 144C340 182 342 236 300 272Z" />
@@ -56,15 +56,29 @@ export default function GoldHeroBanner({
                 <circle cx="300" cy="126" r="5" />
               </g>
             </defs>
-            <g strokeWidth="1.3">
+            <g id="hero-mandala-design" strokeWidth="1.3">
               {Array.from({ length: 24 }, (_, index) => <use key={index} href="#hero-mandala-petal" transform={`rotate(${index * 15} 300 300)`} />)}
               <circle cx="300" cy="300" r="58" />
               <circle cx="300" cy="300" r="150" />
               <circle cx="300" cy="300" r="158" />
               <circle cx="300" cy="300" r="270" />
               <circle cx="300" cy="300" r="280" strokeDasharray="2 7" />
+              {detailedMandala && <g className="hero-mandala-details">
+                <circle cx="300" cy="300" r="72" />
+                <circle cx="300" cy="300" r="82" strokeDasharray="1 5" strokeLinecap="round" />
+                <circle cx="300" cy="300" r="226" strokeDasharray="1 6" strokeLinecap="round" />
+                <circle cx="300" cy="300" r="288" />
+                {Array.from({ length: 24 }, (_, index) => <g key={index} transform={`rotate(${index * 15 + 7.5} 300 300)`}>
+                  <path d="M300 214C277 199 278 177 300 162C322 177 323 199 300 214Z" />
+                  <path d="M300 205V173" />
+                  <path d="M300 112C286 101 287 87 300 77C313 87 314 101 300 112Z" />
+                  <circle cx="300" cy="64" r="3" />
+                  <path d="M296 38L300 31L304 38L300 45Z" />
+                </g>)}
+              </g>}
             </g>
           </svg>
+          {mirrorMandala && <svg className="hero-mandala hero-mandala-right" viewBox="0 0 600 600" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><use href="#hero-mandala-design" /></svg>}
           {portrait ?? <Image src="/siddhi-banner.png" alt="Siddhi welcoming you to Aryan Gold" width={1087} height={1446} sizes="(max-width: 1200px) 80vw, 32vw" preload />}
         </div>
 
