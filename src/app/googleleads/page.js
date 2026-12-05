@@ -40,7 +40,9 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '1476722997210919');
-fbq('trackSingle', '1476722997210919', 'Lead');`}
+fbq('init', '2194327534459621');
+fbq('trackSingle', '1476722997210919', 'Lead');
+fbq('trackSingle', '2194327534459621', 'Lead');`}
       </Script>
       <noscript>
         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -49,6 +51,14 @@ fbq('trackSingle', '1476722997210919', 'Lead');`}
           width="1"
           style={{ display: "none" }}
           src="https://www.facebook.com/tr?id=1476722997210919&ev=Lead&noscript=1"
+          alt=""
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          height="1"
+          width="1"
+          style={{ display: "none" }}
+          src="https://www.facebook.com/tr?id=2194327534459621&ev=Lead&noscript=1"
           alt=""
         />
       </noscript>
