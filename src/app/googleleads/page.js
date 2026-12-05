@@ -6,6 +6,7 @@ import { Manrope, Playfair_Display } from "next/font/google";
 import Brand from "@/app/Brand";
 import GoogleLeadForm from "./GoogleLeadForm";
 import styles from "./googleleads.module.css";
+import Script from "next/script";
 
 const bodyFont = Manrope({ subsets: ["latin"], variable: "--font-google-lead-body", display: "swap" });
 const displayFont = Playfair_Display({ subsets: ["latin"], variable: "--font-google-lead-display", display: "swap" });
@@ -28,6 +29,29 @@ function BenefitIcon({ type }) {
 export default function GoogleLeadsPage() {
   return (
     <div className={`${styles.page} ${bodyFont.variable} ${displayFont.variable}`}>
+      {/* Meta Pixel Code — Google leads page only. */}
+      <Script id="googleleads-meta-pixel" strategy="afterInteractive">
+        {`!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1476722997210919');
+fbq('trackSingle', '1476722997210919', 'Lead');`}
+      </Script>
+      <noscript>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          height="1"
+          width="1"
+          style={{ display: "none" }}
+          src="https://www.facebook.com/tr?id=1476722997210919&ev=Lead&noscript=1"
+          alt=""
+        />
+      </noscript>
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Brand className={styles.brand} />
