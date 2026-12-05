@@ -44,7 +44,7 @@ t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2194327534459621');
-fbq('track', 'PageView');`}
+fbq('track', 'Lead');`}
       </Script>
       <noscript>
         {/* Keep the tracking request unoptimized and on Meta's domain. */}
@@ -53,7 +53,7 @@ fbq('track', 'PageView');`}
           height="1"
           width="1"
           style={{ display: "none" }}
-          src="https://www.facebook.com/tr?id=2194327534459621&ev=PageView&noscript=1"
+          src="https://www.facebook.com/tr?id=2194327534459621&ev=Lead&noscript=1"
           alt=""
         />
       </noscript>
